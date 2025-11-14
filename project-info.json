@@ -1,0 +1,86 @@
+{
+  "name": "pano-share",
+  "version": "1.0.0",
+  "description": "全景照片分享平台 - 支持上传、管理和分享360度全景照片",
+  "features": [
+    "用户注册和登录系统",
+    "全景照片组管理（增删改查）",
+    "文件上传和自动缩略图生成",
+    "生成分享链接，支持公开浏览",
+    "360度全景照片查看器",
+    "移动端响应式设计",
+    "JWT 身份认证",
+    "Three.js 3D 全景渲染"
+  ],
+  "techStack": {
+    "frontend": {
+      "framework": "React 18",
+      "language": "TypeScript",
+      "buildTool": "Vite",
+      "router": "React Router v6",
+      "httpClient": "Axios",
+      "3dLibrary": "Three.js"
+    },
+    "backend": {
+      "runtime": "Node.js",
+      "framework": "Koa2",
+      "database": "MySQL",
+      "auth": "JWT",
+      "upload": "Multer",
+      "imageProcessing": "Sharp",
+      "passwordHash": "bcrypt"
+    }
+  },
+  "apiEndpoints": {
+    "auth": [
+      "POST /api/auth/register",
+      "POST /api/auth/login",
+      "GET /api/auth/profile"
+    ],
+    "albums": [
+      "GET /api/albums",
+      "POST /api/albums",
+      "GET /api/albums/:id",
+      "PUT /api/albums/:id",
+      "DELETE /api/albums/:id",
+      "POST /api/albums/:id/share",
+      "DELETE /api/albums/:id/share"
+    ],
+    "photos": [
+      "GET /api/albums/:albumId/photos",
+      "POST /api/albums/:albumId/photos",
+      "DELETE /api/photos/:photoId"
+    ],
+    "share": [
+      "GET /api/share/:shareToken",
+      "GET /api/albums/:albumId/photos"
+    ]
+  },
+  "database": {
+    "tables": [
+      "users - 用户表",
+      "albums - 全景照片组表",
+      "photos - 照片表"
+    ],
+    "initScript": "backend/init-db.sql"
+  },
+  "quickStart": {
+    "prerequisites": [
+      "Node.js 16+",
+      "MySQL 5.7+"
+    ],
+    "steps": [
+      "1. 初始化数据库: mysql -u root -p < backend/init-db.sql",
+      "2. 配置后端: cd backend && cp .env.example .env",
+      "3. 编辑 backend/.env 设置数据库连接",
+      "4. 启动服务: ./start.sh (Linux/Mac) 或 start.bat (Windows)"
+    ]
+  },
+  "urls": {
+    "backend": "http://localhost:3000",
+    "frontend": "http://localhost:5173",
+    "documentation": "README.md, DEPLOYMENT.md"
+  },
+  "author": "Claude Code",
+  "license": "MIT"
+}
